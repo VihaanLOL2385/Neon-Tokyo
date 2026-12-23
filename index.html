@@ -1,0 +1,829 @@
+<!DOCTYPE html>
+<html class="dark" lang="en">
+<head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>NEON_TOKYO // Unified Grid</title>
+<link href="https://fonts.googleapis.com" rel="preconnect"/>
+<link crossorigin="" href="https://fonts.gstatic.com" rel="preconnect"/>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@300;400;500;600;700;800;900&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "secondary": "#ffade6",
+                    "surface-container-high": "#282934",
+                    "on-secondary-fixed-variant": "#850074",
+                    "surface-dim": "#11131c",
+                    "surface-container-lowest": "#0c0e17",
+                    "surface-bright": "#373943",
+                    "on-error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#74009f",
+                    "on-primary-fixed": "#320047",
+                    "on-error": "#690005",
+                    "on-tertiary-fixed-variant": "#004f54",
+                    "secondary-container": "#ff28e0",
+                    "surface": "#11131c",
+                    "outline-variant": "#504254",
+                    "surface-container-low": "#191b25",
+                    "on-surface-variant": "#d4c0d7",
+                    "surface-container": "#1d1f29",
+                    "on-secondary-fixed": "#3a0032",
+                    "on-surface": "#e1e1ef",
+                    "inverse-surface": "#e1e1ef",
+                    "tertiary-fixed-dim": "#00dbe9",
+                    "surface-container-highest": "#32343f",
+                    "error-container": "#93000a",
+                    "primary": "#ebb2ff",
+                    "on-secondary-container": "#530047",
+                    "on-secondary": "#5e0052",
+                    "primary-container": "#bc13fe",
+                    "on-background": "#e1e1ef",
+                    "outline": "#9d8ba0",
+                    "primary-fixed-dim": "#ebb2ff",
+                    "tertiary-fixed": "#7df4ff",
+                    "primary-fixed": "#f8d8ff",
+                    "surface-tint": "#ebb2ff",
+                    "tertiary": "#00dbe9",
+                    "on-tertiary-fixed": "#002022",
+                    "inverse-primary": "#9800d0",
+                    "on-primary": "#520072",
+                    "error": "#ffb4ab",
+                    "inverse-on-surface": "#2e303a",
+                    "tertiary-container": "#00848d",
+                    "secondary-fixed": "#ffd7ef",
+                    "secondary-fixed-dim": "#ffade6",
+                    "background": "#11131c",
+                    "on-tertiary": "#00363a",
+                    "on-tertiary-container": "#000607",
+                    "surface-variant": "#32343f",
+                    "on-primary-container": "#ffffff"
+                },
+                "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+                },
+                "spacing": {
+                    "unit": "8px",
+                    "gutter": "24px",
+                    "margin-mobile": "16px",
+                    "margin-desktop": "48px",
+                    "container-max": "1280px"
+                },
+                "fontFamily": {
+                    "label-sm": ["JetBrains Mono"],
+                    "body-lg": ["Inter"],
+                    "display-xl": ["Space Grotesk"],
+                    "headline-md": ["Space Grotesk"],
+                    "headline-lg": ["Space Grotesk"],
+                    "body-md": ["Inter"],
+                    "headline-lg-mobile": ["Space Grotesk"],
+                    "label-md": ["JetBrains Mono"]
+                },
+                "fontSize": {
+                    "label-sm": ["12px", {"lineHeight": "16px", "letterSpacing": "0.1em", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "28px", "fontWeight": "400"}],
+                    "display-xl": ["64px", {"lineHeight": "72px", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "headline-md": ["24px", {"lineHeight": "32px", "fontWeight": "600"}],
+                    "headline-lg": ["40px", {"lineHeight": "48px", "letterSpacing": "-0.01em", "fontWeight": "700"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["32px", {"lineHeight": "38px", "fontWeight": "700"}],
+                    "label-md": ["14px", {"lineHeight": "20px", "letterSpacing": "0.05em", "fontWeight": "500"}]
+                }
+            }
+        }
+    }
+</script>
+<style>
+    html { scroll-behavior: smooth; }
+    .glass-card {
+        background: rgba(29, 31, 41, 0.62);
+        backdrop-filter: blur(12px);
+        border: 1px solid rgba(255, 173, 230, 0.25);
+        box-shadow: inset 0 0 12px rgba(188, 19, 254, 0.12);
+    }
+    .scanline {
+        background: linear-gradient(to bottom, transparent 50%, rgba(188, 19, 254, 0.06) 50%);
+        background-size: 100% 4px;
+        pointer-events: none;
+    }
+    .neon-border-cyan { border: 1px solid #00dbe9; box-shadow: 0 0 10px rgba(0, 219, 233, 0.35); }
+    .neon-border-pink { border: 1px solid #bc13fe; box-shadow: 0 0 10px rgba(188, 19, 254, 0.35); }
+    .glow-text-pink { text-shadow: 0 0 12px rgba(235, 178, 255, 0.75); }
+    .glow-text-cyan { text-shadow: 0 0 10px rgba(0, 219, 233, 0.7); }
+    .tab-active {
+        color: #00dbe9 !important;
+        font-weight: 700;
+        text-shadow: 0 0 6px rgba(0, 219, 233, 0.75);
+    }
+    .map-mask { mask-image: radial-gradient(circle at center, black 62%, transparent 100%); }
+    .flicker { animation: flicker-anim 2s infinite alternate; }
+    @keyframes flicker-anim { 0%, 100% { opacity: 1; } 50% { opacity: 0.8; } }
+    .no-scrollbar::-webkit-scrollbar { display: none; }
+    .no-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+    .material-symbols-outlined { font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24; }
+</style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary/30 overflow-x-hidden pb-24 md:pb-10">
+
+<!-- TopAppBar -->
+<header class="fixed top-0 left-0 w-full z-[100] bg-surface/85 backdrop-blur-xl border-b border-secondary/30 shadow-[0_4px_30px_rgba(0,0,0,0.5)] flex justify-between items-center px-margin-mobile md:px-margin-desktop py-4">
+    <div class="flex items-center gap-6 lg:gap-8">
+        <button data-route="home" class="route-btn font-display-xl text-headline-md italic font-black text-primary drop-shadow-[0_0_8px_rgba(235,178,255,0.8)] uppercase">NEON_TOKYO</button>
+        <nav class="hidden md:flex items-center gap-6" aria-label="Primary">
+            <button data-route="home" class="route-btn tab-active text-on-surface-variant/75 hover:text-secondary font-label-md uppercase transition-all">Home</button>
+            <button data-route="tech" class="route-btn text-on-surface-variant/75 hover:text-secondary font-label-md uppercase transition-all">Tech</button>
+            <button data-route="dining" class="route-btn text-on-surface-variant/75 hover:text-secondary font-label-md uppercase transition-all">Dining</button>
+            <button data-route="anime" class="route-btn text-on-surface-variant/75 hover:text-secondary font-label-md uppercase transition-all">Anime</button>
+            <button data-route="manga" class="route-btn text-on-surface-variant/75 hover:text-secondary font-label-md uppercase transition-all">Manga</button>
+            <button data-route="map" class="route-btn text-on-surface-variant/75 hover:text-secondary font-label-md uppercase transition-all">Map</button>
+        </nav>
+    </div>
+    <div class="flex items-center gap-3 md:gap-4">
+        <div class="hidden lg:flex items-center bg-surface-container-low border-b border-tertiary/50 px-3 py-1.5 gap-2">
+            <span class="material-symbols-outlined text-tertiary text-xl">search</span>
+            <input id="global-search" class="bg-transparent border-none focus:ring-0 text-label-sm placeholder-on-surface-variant/40 w-44" placeholder="QUERY DATABASE..." type="text" autocomplete="off"/>
+        </div>
+        <button id="cart-btn" class="relative text-primary hover:scale-110 transition-transform" title="Cart">
+            <span class="material-symbols-outlined text-2xl">shopping_cart</span>
+            <span id="cart-count" class="hidden -top-1.5 -right-2 absolute bg-secondary text-on-secondary text-[10px] font-label-sm px-1.5 rounded-full font-bold">0</span>
+        </button>
+        <button id="qr-btn" class="material-symbols-outlined text-primary text-2xl hover:scale-110 transition-transform" title="Scan Node Pass">qr_code_scanner</button>
+        <button id="profile-btn" class="material-symbols-outlined text-primary text-2xl hover:scale-110 transition-transform" style="font-variation-settings: 'FILL' 1;" title="Operator Profile">account_circle</button>
+    </div>
+</header>
+
+<!-- Desktop SideNavBar (Culture Views: Anime & Manga) -->
+<aside id="culture-sidebar" class="hidden fixed left-0 top-0 h-full w-64 bg-surface-dim/95 backdrop-blur-2xl border-r border-tertiary/20 shadow-[10px_0_30px_rgba(0,219,233,0.1)] z-40">
+    <div class="flex flex-col h-full py-24 px-6">
+        <div class="mb-8 flex items-center gap-3">
+            <div class="w-12 h-12 rounded-lg bg-gradient-to-br from-primary to-tertiary p-[1px]">
+                <img alt="Cyber Pilot Avatar" class="w-full h-full rounded-lg object-cover bg-surface-dim" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBK63dTPqK4Vji8_HrbUBHg1g--9m7JbU0mAqU8kbsWY-3FkvHN_4cv1kGRSLA-1davhSONf7a35LmJPK0uipRJ5bKFr82qaSIXG7IPPLOZyH3YK3GgWdaZjYmQMWgrGLSfuWw6FkpkcCB4kYP7tURdQcLxp4DplBoFlMY3TvDB6HZM7-gGORECETd6h_rlDFKo6LwcNuWyOA7eScXQGpDl67JHJnJzKsboj0OqzX2JWXEwd7xFmPkpo2tCCfS3jFhQiV0u9v2vj_3z"/>
+            </div>
+            <div>
+                <div class="font-display-xl text-label-md text-tertiary">CYBER_PILOT</div>
+                <div id="sync-level" class="text-[10px] font-label-md text-outline">Sync Level: 98%</div>
+            </div>
+        </div>
+        <nav class="space-y-2 flex-1">
+            <button data-route="manga" class="route-btn w-full flex items-center gap-3 text-outline pl-4 py-3 hover:bg-surface-container-high hover:text-tertiary text-left transition-all">
+                <span class="material-symbols-outlined">bolt</span><span class="font-label-md">Manga Core</span>
+            </button>
+            <button data-route="anime" class="route-btn w-full flex items-center gap-3 text-outline pl-4 py-3 hover:bg-surface-container-high hover:text-tertiary text-left transition-all">
+                <span class="material-symbols-outlined">auto_awesome</span><span class="font-label-md">Anime Core</span>
+            </button>
+            <button data-jump="vault" class="w-full flex items-center gap-3 text-outline pl-4 py-3 hover:bg-surface-container-high hover:text-tertiary text-left transition-all">
+                <span class="material-symbols-outlined">folder_open</span><span class="font-label-md">Manga Vault</span>
+            </button>
+            <button data-route="map" class="route-btn w-full flex items-center gap-3 text-outline pl-4 py-3 hover:bg-surface-container-high hover:text-tertiary text-left transition-all">
+                <span class="material-symbols-outlined">storefront</span><span class="font-label-md">Nakano Map</span>
+            </button>
+            <button id="sidebar-stats-btn" class="w-full flex items-center gap-3 text-outline pl-4 py-3 hover:bg-surface-container-high hover:text-tertiary text-left transition-all">
+                <span class="material-symbols-outlined">query_stats</span><span class="font-label-md">Sync Stats</span>
+            </button>
+        </nav>
+        <button id="upgrade-link-btn" class="mt-auto w-full py-3.5 bg-tertiary text-on-tertiary-container font-label-md font-bold rounded-lg shadow-[0_0_20px_rgba(0,219,233,0.4)] hover:brightness-110 transition-all">
+            UPGRADE NEURAL LINK
+        </button>
+    </div>
+</aside>
+
+<main id="main-shell" class="pt-[72px] transition-all">
+    <!-- Global Search Status Banner -->
+    <div id="search-banner" class="hidden max-w-container-max mx-auto px-margin-mobile md:px-margin-desktop mt-4">
+        <div class="glass-card rounded-lg px-4 py-2.5 flex items-center justify-between text-label-sm text-tertiary">
+            <span id="search-summary"></span>
+            <button id="clear-search" class="underline text-secondary">CLEAR</button>
+        </div>
+    </div>
+
+    <!-- ==========================================
+         VIEW 1: HOME
+         ========================================== -->
+    <section id="view-home" class="view-section">
+        <!-- Hero -->
+        <div class="relative h-[82vh] min-h-[520px] w-full flex items-center justify-center overflow-hidden">
+            <img alt="Neon Tokyo cityscape" class="absolute inset-0 w-full h-full object-cover opacity-60 scale-105" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB3CGmZQ--nlQEnQSOojbDd2vh3EdRvr-sqAEU_vyq0OeQJwBDVVh33B5Dgpk3IqIoEYNZzndpoamjUD0mTYTD1UNMRT3S4NVZpABCD1EJ0wFPwYT_Z0ivojG-v7z5Eeee24OgVWboVFT_o5W4CtovwEKqmtFfe1Ku722PR5mzVcY7zJWxpb5qrXid7qEE9yoOGKmkvPn8mwGOpWL0rM2FjG4p9NLCsmiIb5juBVQIE2K2BBnZ1kkXcadLQqY1TrP-qTfQfnMA3HRze"/>
+            <div class="absolute inset-0 bg-gradient-to-t from-background via-transparent to-transparent"></div>
+            <div class="absolute inset-0 scanline opacity-20"></div>
+            <div class="relative z-10 text-center px-margin-mobile max-w-4xl">
+                <h2 class="font-display-xl text-[72px] md:text-[120px] leading-none text-primary glow-text-pink italic font-black uppercase tracking-tighter mb-6">
+                    NEON<br/><span class="text-secondary">TOKYO</span>
+                </h2>
+                <p class="font-body-lg text-on-surface-variant mb-10 max-w-2xl mx-auto">
+                    The definitive high-fidelity guide to the electric sprawl. Navigate the midnight pulse of Shinjuku, the silicon heart of Akihabara, and the underground vaults of Nakano.
+                </p>
+                <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                    <button data-route="map" class="route-btn bg-primary-container text-on-primary-container font-label-md px-8 py-4 border-r-4 border-b-4 border-secondary shadow-[0_0_20px_rgba(188,19,254,0.4)] hover:scale-105 transition-transform uppercase flex items-center justify-center gap-2">
+                        Launch Ward Map <span class="material-symbols-outlined">explore</span>
+                    </button>
+                    <button data-route="tech" class="route-btn bg-transparent text-tertiary border border-tertiary font-label-md px-8 py-4 hover:bg-tertiary/10 transition-all uppercase flex items-center justify-center gap-2">
+                        Enter Akihabara <span class="material-symbols-outlined">bolt</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Bento Preview -->
+        <div class="px-margin-mobile md:px-margin-desktop py-16 max-w-container-max mx-auto space-y-8">
+            <div class="flex items-center gap-4">
+                <div class="h-[2px] w-12 bg-tertiary"></div>
+                <h3 class="font-headline-lg uppercase italic tracking-tighter">System Navigation</h3>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-6">
+                <div class="md:col-span-8 glass-card rounded-xl overflow-hidden relative min-h-[340px] flex flex-col justify-between p-8">
+                    <img alt="Map" class="absolute inset-0 w-full h-full object-cover grayscale opacity-35" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDjB2Ukg5xqjtltD190wfRJuBoJFVdkKyzSGTcJb25rkH0wTprBS8DUZXxfdwuV-ttdB7Biqfujd1tYxT1lT2o27tDmjMhHvC0st0nIHgKTyz1L94MMP5CokBkgE_BZVxNZ_1fpJgyat95vqzKlrv598-BsguBfMcAz-e-NY8oJwOOR7r4NtM4C40hhIhmcFaX6ycpB1mT3oPLnK27bg8iWS0n77FMOlallVvZz3Clm0oWTzGvJJcMqRgd9MmAXHQ8Y0ysYDF8UQK07"/>
+                    <div class="relative z-10">
+                        <div class="flex items-center gap-2 text-tertiary font-label-sm mb-2 flicker"><span class="material-symbols-outlined text-[16px]">sensors</span> LIVE_FEED_ACTIVE</div>
+                        <h4 class="font-headline-md uppercase mb-2">Interactive Ward Telemetry</h4>
+                        <p class="text-on-surface-variant max-w-md">Real-time beacons across Shinjuku, Akihabara, and Nakano Broadway.</p>
+                    </div>
+                    <div class="relative z-10 flex flex-wrap gap-3">
+                        <button data-route="map" class="route-btn neon-border-cyan bg-tertiary/10 text-tertiary px-5 py-2 font-label-sm uppercase">Expand Terminal</button>
+                        <button data-route="anime" class="route-btn glass-card px-5 py-2 font-label-sm text-secondary uppercase">Anime Core</button>
+                        <button data-route="manga" class="route-btn glass-card px-5 py-2 font-label-sm text-primary uppercase">Manga Vault</button>
+                    </div>
+                </div>
+                <div class="md:col-span-4 glass-card rounded-xl p-6 flex flex-col justify-between">
+                    <div>
+                        <span class="text-label-sm text-secondary border border-secondary/40 px-2.5 py-1 inline-block mb-4">LIVE_CLOCK</span>
+                        <div id="jst-clock-home" class="font-display-xl text-5xl italic font-bold text-primary">02:44</div>
+                        <p class="font-label-sm text-tertiary mt-1">TOKYO // JST_TIME</p>
+                        <p class="text-on-surface-variant text-sm mt-4">Switch seamlessly across all 6 sectors without losing your hardware cart, dining holds, or offline manga downloads.</p>
+                    </div>
+                    <button data-route="dining" class="route-btn mt-6 w-full py-3 bg-secondary text-on-secondary font-label-sm font-bold uppercase hover:bg-secondary-fixed transition-colors">
+                        Shinjuku Dining →
+                    </button>
+                </div>
+            </div>
+
+            <!-- Sector Shortcuts -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <button data-route="tech" class="route-btn glass-card rounded-xl p-6 text-left hover:border-primary transition-all">
+                    <span class="font-label-sm text-primary">SECTOR_01</span>
+                    <h4 class="font-headline-md mt-1">Akihabara Tech</h4>
+                    <p class="text-on-surface-variant text-sm mt-1">Hardware drops & repair docs.</p>
+                </button>
+                <button data-route="dining" class="route-btn glass-card rounded-xl p-6 text-left hover:border-tertiary transition-all">
+                    <span class="font-label-sm text-tertiary">SECTOR_02</span>
+                    <h4 class="font-headline-md mt-1">Shinjuku Dining</h4>
+                    <p class="text-on-surface-variant text-sm mt-1">Golden Gai & synth ramen.</p>
+                </button>
+                <button data-route="anime" class="route-btn glass-card rounded-xl p-6 text-left hover:border-secondary transition-all">
+                    <span class="font-label-sm text-secondary">SECTOR_03</span>
+                    <h4 class="font-headline-md mt-1">Anime Core</h4>
+                    <p class="text-on-surface-variant text-sm mt-1">Mitaka, Ikebukuro & arcades.</p>
+                </button>
+                <button data-route="manga" class="route-btn glass-card rounded-xl p-6 text-left hover:border-primary transition-all">
+                    <span class="font-label-sm text-primary">SECTOR_04</span>
+                    <h4 class="font-headline-md mt-1">Manga Vault</h4>
+                    <p class="text-on-surface-variant text-sm mt-1">Archive v3.0 & sync stats.</p>
+                </button>
+            </div>
+
+            <!-- Newsletter -->
+            <div class="text-center pt-10 border-t border-primary/20">
+                <div class="inline-block p-1 bg-gradient-to-r from-primary via-secondary to-tertiary w-full max-w-2xl">
+                    <div class="bg-background px-6 py-10 md:px-10">
+                        <h3 class="font-display-xl text-headline-lg uppercase mb-3 italic">Sync Your Consciousness</h3>
+                        <p class="text-on-surface-variant mb-6">Receive bi-weekly protocol updates on district closures and drops.</p>
+                        <form id="newsletter-form" class="flex flex-col sm:flex-row gap-3 max-w-lg mx-auto">
+                            <input id="newsletter-email" required type="email" placeholder="ENCRYPTED_EMAIL@HOST.NET" class="flex-1 bg-surface-container-highest border-b-2 border-primary focus:border-secondary focus:ring-0 text-label-sm px-4 py-3 uppercase"/>
+                            <button type="submit" class="bg-primary text-on-primary px-6 py-3 font-label-md uppercase font-bold">Subscribe</button>
+                        </form>
+                        <p id="newsletter-msg" class="hidden mt-3 text-label-sm text-tertiary"></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 2: TECH (AKIHABARA)
+         ========================================== -->
+    <section id="view-tech" class="view-section hidden px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-8 space-y-12">
+        <div class="relative h-[460px] md:h-[520px] rounded-xl overflow-hidden flex items-end p-8 md:p-12">
+            <img alt="Akihabara night" class="absolute inset-0 w-full h-full object-cover grayscale-[0.4] brightness-[0.4]" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDXgcQiHy0_lc61DiP2AsoVhg4rXGqiAcGl-BwyzcHi2-3Ky24pr5o_nzBkXUI473PXWIox5-J39Q-kCjyyoXqL4szhrx9rmHfX2atZbQPcWZblKwH1mxfuFdgdjRwxZHHbVwHj9tnuyyFGsRDQvqSUCiaLzS-0hR4VfB-4WN3kY2cb4ehhiFhS_8Vq622dN1ddYt5vXRzO7d5Xyvi1JX-yFlZgF0Jn4apMzA4ILTVwzeUnN8jsRQxSYqyKCUlTg3itM_UGVuaBcDCd"/>
+            <div class="scanline absolute inset-0"></div>
+            <div class="relative z-10 max-w-2xl space-y-5">
+                <div class="flex gap-2">
+                    <span class="px-3 py-1 bg-primary text-on-primary font-label-sm rounded-sm">LIVE FEED</span>
+                    <span class="px-3 py-1 bg-surface-container-high/80 text-tertiary font-label-sm rounded-sm border border-tertiary/40">TECH EXPO 2026</span>
+                </div>
+                <h2 class="font-display-xl text-headline-lg-mobile md:text-display-xl glow-text-pink leading-tight">AKIHABARA: THE TECH FRONTIER</h2>
+                <p class="font-body-lg text-on-surface-variant">Hyper-connected retail hubs, underground robotics labs, and the neon-soaked streets of Electric Town.</p>
+                <button data-route="map" class="route-btn px-7 py-3.5 bg-primary-container text-on-primary-container font-label-md rounded-sm shadow-[0_0_20px_rgba(188,19,254,0.6)] flex items-center gap-2">
+                    LOCATE NODES <span class="material-symbols-outlined">bolt</span>
+                </button>
+            </div>
+        </div>
+
+        <!-- Bento Categories -->
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div class="md:col-span-2 glass-card p-8 rounded-xl flex flex-col justify-between">
+                <div class="flex justify-between items-start">
+                    <h3 class="font-headline-lg text-secondary glow-text-pink">HARDWARE_NODES</h3>
+                    <span class="material-symbols-outlined text-4xl text-primary">memory</span>
+                </div>
+                <p class="text-on-surface-variant mt-3 max-w-md">Quantum GPUs, synaptic interfaces, and carbon-fiber exoskeleton parts in back-alley markets.</p>
+                <div class="flex gap-3 flex-wrap mt-6">
+                    <span class="bg-surface-container-highest/80 px-4 py-1.5 font-label-sm border border-secondary/30 text-secondary">GPU: RTX-9090_PRO</span>
+                    <span class="bg-surface-container-highest/80 px-4 py-1.5 font-label-sm border border-secondary/30 text-secondary">MOD: NEURAL_LINK_V4</span>
+                </div>
+            </div>
+            <div class="glass-card p-8 rounded-xl flex flex-col items-center justify-center text-center border-l-4 border-l-tertiary">
+                <span class="material-symbols-outlined text-5xl text-tertiary">joystick</span>
+                <h3 class="font-headline-md text-tertiary mt-4 glow-text-cyan">ARCADE_GRID</h3>
+                <p class="font-label-sm text-on-surface-variant mt-1 uppercase">324 Active Cabinets</p>
+            </div>
+        </div>
+
+        <!-- New Drops -->
+        <div class="space-y-6">
+            <div class="flex items-center justify-between border-b border-outline-variant pb-4">
+                <h3 class="font-headline-lg flex items-center gap-3 uppercase"><span class="w-2 h-8 bg-tertiary"></span> NEW_DROPS</h3>
+                <button id="view-cart-inline" class="font-label-md text-tertiary underline">VIEW_CART</button>
+            </div>
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                <article data-search="neuro viz goggles ar tech" class="searchable glass-card rounded-xl p-4 space-y-4">
+                    <div class="aspect-square rounded-lg overflow-hidden relative bg-surface-container-highest">
+                        <img alt="Neuro Viz X" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB6eDV5if98fnV-_3OlLMNeGhGMH9ulWdIJlIlYr67sWggRGwP9k4HxN32tZwEM87kQlawamiUgkvH_6b5lwv_bTGklgPMreJOIQWaqI61GSPz8OvewinNPFifhFP-sbt6IcNBeOH_Fig1JYyJxb_HLMYDt3iVyX9Uepi_ha-DTcKwEVpKfzfAUKEIk0uCm1u4k66xx_9Iv5DSXMm-vyGTkEHVyXrVVsA3RuEbN4XgP09VszmV3ziH9Se3-2EeElG5xqhwOiiS3mP0e"/>
+                        <span class="absolute top-2 right-2 bg-secondary text-on-secondary font-label-sm px-2 py-0.5 uppercase">Rare</span>
+                    </div>
+                    <h4 class="font-headline-md">NEURO_VIZ_X</h4>
+                    <div class="flex justify-between items-center">
+                        <span class="font-label-md text-tertiary">1,240 ¥C</span>
+                        <button data-item="NEURO_VIZ_X" data-price="1240" class="add-cart material-symbols-outlined text-primary hover:scale-125 transition-transform">add_shopping_cart</button>
+                    </div>
+                </article>
+                <article data-search="slate cyber tablet tech" class="searchable glass-card rounded-xl p-4 space-y-4">
+                    <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-highest">
+                        <img alt="Slate Cyber G3" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBA2LILH0n2rCOfHdL7tzNcXqES3Us9BGQmrulprW2_ghDIADn6XerlUZdXBp9epGPQLoZnPu7C1SUXnJYH69XxDjLAghlUNqvH3cnvW6H7NanOS7Ruz6IezJUhvVvBzazL636tRwQNmdF1q4DLtKxs742s1fAp26zqU6rtba4ZdWk-Avjz_3WBfFVkE_V0xcIwSQ49Ci3pHUhjlSmX9Nf69VVq9RKrYS8r_4IaFaBfM7LfSEpU3xvqXFxZuwx7BUzjFDzwZ81GiDAN"/>
+                    </div>
+                    <h4 class="font-headline-md">SLATE_CYBER_G3</h4>
+                    <div class="flex justify-between items-center">
+                        <span class="font-label-md text-tertiary">2,890 ¥C</span>
+                        <button data-item="SLATE_CYBER_G3" data-price="2890" class="add-cart material-symbols-outlined text-primary hover:scale-125 transition-transform">add_shopping_cart</button>
+                    </div>
+                </article>
+                <article data-search="sonic drift headphones audio tech" class="searchable glass-card rounded-xl p-4 space-y-4">
+                    <div class="aspect-square rounded-lg overflow-hidden relative bg-surface-container-highest">
+                        <img alt="Sonic Drift 04" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBDSkTo3D-p9eWxvs0NPtwqweHeeXNFtmybPqqveksmtD34APUm-Wj0Lr23E47PuVEEyUuKFwMC7Njcnoz2exnK-3YUxy__PvbB27JSzGCiWLP95pk0o0KOsDAaF-zz0kOP3u3xtgV4CawdBCJKlii8r5G_8G6MFOQchDpqhBG6IrAxAZcGcsX8WuT54SKqwE5fGKnAT1sQqH75q5cLE9gvA_xtjL4a8TVYAs7ANVimCl4DfQ9cobgZGrAHjgVvabBybH5jprBC-UcU"/>
+                        <span class="absolute top-2 right-2 bg-primary text-on-primary font-label-sm px-2 py-0.5 uppercase">Sale</span>
+                    </div>
+                    <h4 class="font-headline-md">SONIC_DRIFT_04</h4>
+                    <div class="flex justify-between items-center">
+                        <span class="font-label-md text-tertiary">450 ¥C</span>
+                        <button data-item="SONIC_DRIFT_04" data-price="450" class="add-cart material-symbols-outlined text-primary hover:scale-125 transition-transform">add_shopping_cart</button>
+                    </div>
+                </article>
+                <article data-search="bio sync watch wearable tech" class="searchable glass-card rounded-xl p-4 space-y-4">
+                    <div class="aspect-square rounded-lg overflow-hidden bg-surface-container-highest">
+                        <img alt="Bio Sync Watch" class="w-full h-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCAnS_Q0Qz6fNV7ovP3vwxC__PHduFL7T_OsSd-rog41rpcdKpW2yyCDC8-uuCfJW-vCxS0gUfe-LAfg6xp_X2rwaOAdya7VeT13vuhBIfAkTABNKqpJmEO41aV7gsuI29q-UiGBAMExsvlH5Jeq4hH0svcRqK4s0J9jMIz4XtT6YZItwHBpW-2bsZJIAHc0j-15USkxBZuveYmTScUZOKx6PmF2ZoR2N2wD05bjMLUyYPODLdlnHWus0TGrAYJnVHui6sDwe9ZVn-a"/>
+                    </div>
+                    <h4 class="font-headline-md">BIO_SYNC_WATCH</h4>
+                    <div class="flex justify-between items-center">
+                        <span class="font-label-md text-tertiary">899 ¥C</span>
+                        <button data-item="BIO_SYNC_WATCH" data-price="899" class="add-cart material-symbols-outlined text-primary hover:scale-125 transition-transform">add_shopping_cart</button>
+                    </div>
+                </article>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 3: DINING (SHINJUKU)
+         ========================================== -->
+    <section id="view-dining" class="view-section hidden px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-8 space-y-10">
+        <div class="glass-card rounded-xl p-8 md:p-10 flex flex-col md:flex-row md:items-end justify-between gap-6">
+            <div>
+                <p class="font-label-sm text-secondary uppercase">WARD_01 // CULINARY_GRID</p>
+                <h2 class="font-display-xl text-headline-lg-mobile md:text-display-xl glow-text-cyan italic">SHINJUKU DINING</h2>
+                <p class="text-on-surface-variant max-w-xl mt-2">Basement ramen counters, neon yakitori alleys, and automated synth-bars open past midnight.</p>
+            </div>
+            <button data-route="map" class="route-btn neon-border-cyan text-tertiary px-6 py-3 font-label-sm uppercase self-start">Locate on Map</button>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div data-search="golden gai ramen izakaya shinjuku" class="searchable glass-card rounded-xl p-6 space-y-3 border-secondary/30">
+                <div class="flex justify-between text-label-sm"><span class="text-secondary">SECTOR_A</span><span class="text-tertiary">OPEN</span></div>
+                <h3 class="font-headline-md">GOLDEN GAI</h3>
+                <p class="text-on-surface-variant">Micro-bars and midnight noodles behind 1980s CRT signage.</p>
+                <button data-spot="GOLDEN GAI" class="reserve-btn text-tertiary font-label-sm uppercase underline">Reserve Counter</button>
+            </div>
+            <div data-search="omoide yokocho yakitori shinjuku" class="searchable glass-card rounded-xl p-6 space-y-3 border-error/30">
+                <div class="flex justify-between text-label-sm"><span class="text-secondary">SECTOR_B</span><span class="text-error">PEAK</span></div>
+                <h3 class="font-headline-md">OMOIDE YOKOCHO</h3>
+                <p class="text-on-surface-variant">Charcoal skewers and steam-filled lanes beside Shinjuku West.</p>
+                <button data-spot="OMOIDE YOKOCHO" class="reserve-btn text-tertiary font-label-sm uppercase underline">Queue Slot</button>
+            </div>
+            <div data-search="sub level ramen synth bar cocktails" class="searchable glass-card rounded-xl p-6 space-y-3 border-primary/30">
+                <div class="flex justify-between text-label-sm"><span class="text-secondary">SECTOR_C</span><span class="text-primary">92% MATCH</span></div>
+                <h3 class="font-headline-md">SUB-LEVEL RAMEN</h3>
+                <p class="text-on-surface-variant">High-broth tonkotsu and chilled cyan infusions on B2F.</p>
+                <button data-spot="SUB-LEVEL RAMEN" class="reserve-btn text-tertiary font-label-sm uppercase underline">Book Table</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 4: INTERACTIVE MAP
+         ========================================== -->
+    <section id="view-map" class="view-section hidden relative w-full h-[calc(100vh-72px)] min-h-[580px] bg-surface-dim overflow-hidden flex items-center justify-center">
+        <div class="absolute inset-0 z-0 opacity-40 map-mask">
+            <img alt="Aerial Tokyo map" class="w-full h-full object-cover grayscale brightness-50" src="https://lh3.googleusercontent.com/aida-public/AB6AXuB_3Qmeg15HlAaXY2p74ktLmL2os-M_46HdyK3vp5-bT_a1MBHefvVbcS4x3tovINwjFA2VzUIFeAWBNBtu_5OQ-opTBI5bKiyrBvp60_tcfAgEbQHzJ3qfFLz4BOx5y9gI44_mNli5y9cELwXgRKeGYJ4C5wNJjmHXfYiZb4rVcHAPdVTQZbABLp_GNg5b1xmFR4hkp1JiA7p1z_alydTijpA594Lw6u3tXNL8r4I4lX82aGcYfptpsHXBSgD1knxMmcv21lg05eai"/>
+        </div>
+
+        <!-- Map Pins -->
+        <button data-pin="Cyber-Shinjuku" data-target="dining" data-layer="dining" data-search="cyber shinjuku dining nightlife" class="map-pin searchable absolute top-[35%] left-[42%] z-20 flex flex-col items-center">
+            <span class="w-4 h-4 bg-primary rounded-full animate-ping absolute"></span>
+            <span class="w-4 h-4 bg-primary rounded-full relative z-10 shadow-[0_0_15px_rgba(235,178,255,1)]"></span>
+            <span class="mt-2 font-label-sm text-[11px] bg-surface/90 px-2 py-0.5 rounded border border-primary/50 text-primary">SHINJUKU</span>
+        </button>
+
+        <button data-pin="Akihabara Labs" data-target="tech" data-layer="tech" data-search="akihabara labs tech hardware" class="map-pin searchable absolute bottom-[32%] left-[56%] z-20 flex flex-col items-center">
+            <span class="w-4 h-4 bg-tertiary rounded-full animate-ping absolute"></span>
+            <span class="w-4 h-4 bg-tertiary rounded-full relative z-10 shadow-[0_0_15px_rgba(0,219,233,1)]"></span>
+            <span class="mt-2 font-label-sm text-[11px] bg-surface/90 px-2 py-0.5 rounded border border-tertiary/50 text-tertiary">AKIHABARA</span>
+        </button>
+
+        <button data-pin="Nakano Broadway" data-target="manga" data-layer="culture" data-search="nakano broadway manga anime vault" class="map-pin searchable absolute top-[26%] left-[26%] z-20 flex flex-col items-center">
+            <span class="w-4 h-4 bg-secondary rounded-full animate-ping absolute"></span>
+            <span class="w-4 h-4 bg-secondary rounded-full relative z-10 shadow-[0_0_15px_rgba(255,173,230,1)]"></span>
+            <span class="mt-2 font-label-sm text-[11px] bg-surface/90 px-2 py-0.5 rounded border border-secondary/50 text-secondary">NAKANO</span>
+        </button>
+
+        <!-- Left Layer Controls -->
+        <aside class="hidden md:flex absolute left-8 top-1/2 -translate-y-1/2 flex-col gap-4 z-30 glass-card p-2 rounded-full">
+            <button data-layer="all" class="layer-btn w-12 h-12 rounded-full flex items-center justify-center text-primary bg-primary/15 border border-primary/40" title="All Layers">
+                <span class="material-symbols-outlined">layers</span>
+            </button>
+            <button data-layer="tech" class="layer-btn w-12 h-12 rounded-full flex items-center justify-center text-on-surface-variant hover:text-tertiary" title="Tech Layer">
+                <span class="material-symbols-outlined">memory</span>
+            </button>
+            <button data-layer="dining" class="layer-btn w-12 h-12 rounded-full flex items-center justify-center text-on-surface-variant hover:text-primary" title="Dining Layer">
+                <span class="material-symbols-outlined">restaurant</span>
+            </button>
+            <button data-layer="culture" class="layer-btn w-12 h-12 rounded-full flex items-center justify-center text-on-surface-variant hover:text-secondary" title="Anime & Manga Layer">
+                <span class="material-symbols-outlined">auto_stories</span>
+            </button>
+        </aside>
+
+        <!-- Right Telemetry Panel -->
+        <div class="hidden lg:flex absolute right-8 top-8 bottom-8 w-80 flex-col gap-5 z-30">
+            <div class="glass-card p-5 rounded-xl flex-1 overflow-y-auto border-l-2 border-primary/50 space-y-4">
+                <div class="flex items-center justify-between">
+                    <h4 class="font-label-sm text-secondary uppercase tracking-[0.2em]">Live Updates</h4>
+                    <span id="jst-clock-map" class="font-label-sm text-tertiary">02:44</span>
+                </div>
+                <div class="space-y-4 text-label-md">
+                    <div class="border-l-2 border-tertiary pl-3">
+                        <p class="text-on-surface">Neon Pulse Rave starting in Roppongi</p>
+                        <span class="text-[10px] text-on-surface-variant/60 font-label-sm">2 MIN AGO</span>
+                    </div>
+                    <div class="border-l-2 border-secondary pl-3">
+                        <p class="text-on-surface">Augment Shop 404 restock arrival</p>
+                        <span class="text-[10px] text-on-surface-variant/60 font-label-sm">15 MIN AGO</span>
+                    </div>
+                </div>
+            </div>
+            <button data-route="dining" class="route-btn glass-card h-44 rounded-xl overflow-hidden relative group text-left">
+                <img alt="Sub-level ramen" class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA24dAkVdpWng0F6c8MVtOglHTiQvJx0WNtAUKFPRf8fUixu45UZi1i1LrBMIFVHsEd8XGKNhZrNkwqF-Zmeyoz_CWz0Mpg-kl-3UNOYiToiWETbNkIcihoKO1zQqOpruYxorSh3mrq4E8RR7hbV8csweHXoKJlsYF5IPFo4BAGqKh6Jumepk-YEVWRUigxB5f8qYa4oezXsdkJnKINwtp4G6eEzNyOJOwKRCPrdTTp_XEzCz42a2bZygOeZt693h_QG9rg2tm14T9m"/>
+                <div class="absolute inset-0 bg-gradient-to-t from-surface-dim to-transparent p-4 flex flex-col justify-end">
+                    <span class="font-label-sm text-tertiary">FEATURED</span>
+                    <p class="font-headline-md text-label-md text-on-surface">Sub-Level Ramen →</p>
+                </div>
+            </button>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 5: ANIME_CORE
+         ========================================== -->
+    <section id="view-anime" class="view-section hidden px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-8 space-y-12">
+        <div class="relative h-[420px] rounded-xl overflow-hidden neon-border-pink flex items-center px-8 md:px-14">
+            <img alt="Shinjuku anime core" class="absolute inset-0 w-full h-full object-cover brightness-[0.4] contrast-125" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAQ48Vtj80uUhKFi5vUvxkBjpkUF1RJz7jF9x1ORF-lagCz2nbSA2wVecdDddI3R4mpE-Cou4cgMzr7QX7c9tIVjF01L1BLNVuCIk0FQniDaLgZBWqmfdFsLWtqIuiS1qUy3qMoh_EmZaLqxHL7tp7ikQcEZdH2DRL_DukpI4bWdhWZ-Ps8t5BBttSV_jBdNzcKk8jQe4ILFZyky6Vf6gvLo2WGh_WAR3LkS9LI7ezjL9S7cwr94sG0cxhj6FD46yNZDlGHorTHY--Y"/>
+            <div class="scanline absolute inset-0"></div>
+            <div class="relative z-10 max-w-2xl space-y-4">
+                <span class="font-label-sm text-primary-fixed bg-primary/20 border-l-4 border-primary px-3 py-1 inline-block">NETWORK STATUS: ONLINE</span>
+                <h2 class="font-display-xl text-headline-lg-mobile md:text-display-xl italic font-black glow-text-pink">ANIME_CORE</h2>
+                <p class="text-body-lg text-on-surface-variant">From Mitaka forest paths to the hidden otaku vaults of Nakano and Akihabara.</p>
+            </div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <article data-search="ghibli museum mitaka anime" class="searchable md:col-span-2 glass-card rounded-xl p-6 space-y-3 border-r-4 border-primary/40">
+                <img alt="Ghibli Museum" class="h-56 w-full object-cover rounded-lg opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCIIjvE71W7EY--FPo0FBKMAK4yS34sG1MOmRvI74uJjSLG2Cv4UASxzzY1C-gpnmYofieRl52SvQmq1Wp-Ji9fOgSd68yKsGo56k2rdIwD08ne9e79T0usBv4gFt94H3tPjfw-4GQLRS8ulkspjr5M6DLntKmGEnsrzWuNMyzLN0neOV18mzz86VzcEWikVApn8vsKA3cjDqYEN4BPp-rA9VFj_8-0uNnT3C3QfquCpWU6zi2kVXBC9iXuAz_0xKvuKvxanFGuSfvk"/>
+                <span class="font-label-sm text-primary">MITAKA DISTRICT</span>
+                <h3 class="font-headline-md">Ghibli Museum</h3>
+                <p class="text-on-surface-variant">A labyrinthine journey through animation history and forest-spirits.</p>
+            </article>
+            <article data-search="nakano broadway anime vault" class="searchable glass-card rounded-xl p-6 space-y-3 neon-border-cyan">
+                <img alt="Nakano Broadway" class="h-56 w-full object-cover rounded-lg opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuA0N9C5YkPgXiIaD0pcoO0UOGrtiWWPCBwm0adXWZg-tQnCs2ZmN282QLjx1vUAupqlegRDnmRPNK18y8x14djjXr_9a-Kaj79pozVSm5gDdm3vcgFtFlBYXIFYKM_KODz4qr3RJlLqv08sDbWVAfscG2AvpTnvV2_bb8qn8agcb3moIxbhuizx90coH50NefruwVv58z9A1dRswtQqfjpoSFJGJsKjtsGKh7PZOlIXQBnlTYUna9oPIdlqPyqiCB4Jtf3XCGABR-jQ"/>
+                <span class="font-label-sm text-tertiary">RETRO_VAULT</span>
+                <h3 class="font-headline-md">Nakano Broadway</h3>
+                <p class="text-on-surface-variant">Four floors of vintage cel art, rare vinyl, and Mandarake HQ.</p>
+            </article>
+            <article data-search="otome road ikebukuro anime" class="searchable glass-card rounded-xl p-6 space-y-3 border-b-4 border-secondary">
+                <img alt="Otome Road" class="h-56 w-full object-cover rounded-lg opacity-80" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBG9Yujk9AEJcGhpWSUil2n2hzL6m2zvtrEG8m4yDsvwPx0oIs8TEMRs_OymWEyaRmvlttczKr4lhUUXrWkBcuGGbIRoHZ8dn0LNgu8FzRJhkhu_HQxEEfaYG9A8WFmDqFhNvKD57IT7zm_4iFtqVd0FQsJz2LlC1g2CXNKAs3Mxl442tHCq7jgBl3b_J5Z_yj4RPZh8Z51XfvQ29Eqx_tBwNiRkEURmeDuH-7eAtKLsg0tPxHzV3XpYWdZN6vNlrQ45HJH3JsTDLws"/>
+                <span class="font-label-sm text-secondary">IKEBUKURO</span>
+                <h3 class="font-headline-md">Otome Road</h3>
+                <p class="text-on-surface-variant">Themed cafes, flagship merch, and Animate.</p>
+            </article>
+            <article data-search="akihabara electric town anime arcades" class="searchable md:col-span-2 glass-card rounded-xl p-6 flex flex-col md:flex-row items-center gap-6 neon-border-pink">
+                <img alt="Akihabara District" class="w-full md:w-1/3 h-48 object-cover rounded-lg opacity-75" src="https://lh3.googleusercontent.com/aida-public/AB6AXuC65bxsP1fZAUlQ6J2lfohVez_qrFUCBVeVVEsL8BxBGTnw-BvHJdv54NBXYLvaDHl8KfFSIA1AMxaHIzoDShZRi-ysjNzSopgMYMMQBV9ns7DCLTZ8fe2R_MTmui_G4_yCeUFpMmG0iPnl2LG6lsv8IR-I9AiKxR96BRU_l6p38EqYKkA-62AQCjF0chh-QYzD98ty0dTGdoP1h6ODZfb3m3FQrPp6rNFbG0AnIfd408O0DUhXEYhkAj0hobFTZIk2tNf9w28XW9us"/>
+                <div class="space-y-3">
+                    <span class="font-label-sm text-primary">ELECTRIC_CITY</span>
+                    <h3 class="font-headline-md">Akihabara District</h3>
+                    <p class="text-on-surface-variant">Multi-story arcade centers, gadget bazaars, and maid cafes.</p>
+                    <div class="flex gap-3">
+                        <button data-route="map" class="route-btn bg-primary px-4 py-2 rounded font-label-sm text-on-primary font-bold">EXPAND_MAP</button>
+                        <button data-route="manga" class="route-btn border border-tertiary text-tertiary px-4 py-2 rounded font-label-sm font-bold">MANGA_VAULT</button>
+                    </div>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <!-- ==========================================
+         VIEW 6: MANGA_CORE
+         ========================================== -->
+    <section id="view-manga" class="view-section hidden px-margin-mobile md:px-margin-desktop max-w-container-max mx-auto py-8 space-y-12">
+        <div class="relative rounded-2xl overflow-hidden min-h-[380px] flex items-center border border-primary/20 p-8 md:p-14">
+            <img alt="Manga core Tokyo" class="absolute inset-0 w-full h-full object-cover opacity-55" src="https://lh3.googleusercontent.com/aida-public/AB6AXuAdSgyv5TKNqM43fdg22l565ZuzawFEsh39d6whZIDqCz-BnipQcmBUtOp8M-Fe5s_tQ2NmzPke0Knp7sRrFYJvPdQYaGQFY0dtBSSI4fKcfffFj_OseVD4kTd7Lk_HSkEuoNk7Ctx01nw6fmbhKGntPsc5uCdinB43QU4kBpDm8QvD73_z-0KcuEoED2bPpJTE4LMAlvm0ZqBJ35GTLaP7k6kAm2w12fvy0_LOhbh_ao4nZAD09wKRNa9i89z7fnScNO9wifw_5cOk"/>
+            <div class="absolute inset-0 bg-gradient-to-r from-background via-background/70 to-transparent"></div>
+            <div class="relative z-10 max-w-2xl space-y-4">
+                <span class="inline-block px-3 py-1 bg-primary/20 border border-primary text-primary font-label-sm rounded">SECTOR_7: CULTURE_DATABASE</span>
+                <h2 class="font-display-xl text-headline-lg-mobile md:text-display-xl text-white">MANGA_CORE</h2>
+                <p class="font-body-lg text-on-surface-variant">From Nakano manuscripts to the digital archives of Akihabara, explore the narratives powering the neon grid.</p>
+            </div>
+        </div>
+
+        <!-- Manga Vault -->
+        <div id="vault" class="space-y-6">
+            <div class="flex flex-wrap justify-between items-center gap-4">
+                <div>
+                    <h3 class="font-headline-lg text-white">The Manga Vault</h3>
+                    <p class="text-outline font-label-sm">CORE_ARCHIVE_V3.0</p>
+                </div>
+                <div class="flex gap-3 font-label-sm">
+                    <button id="filter-genre-btn" class="glass-card px-4 py-2 rounded text-primary">GENRE: ALL</button>
+                    <button id="sort-sync-btn" class="glass-card px-4 py-2 rounded text-tertiary">SORT: SYNC% ↓</button>
+                </div>
+            </div>
+            <div class="glass-card rounded-xl overflow-hidden">
+                <div class="grid grid-cols-12 px-6 py-3 border-b border-outline-variant/20 bg-surface-container-high/50 text-outline font-label-sm">
+                    <div class="col-span-6 md:col-span-5">TITLE_IDENTIFIER</div>
+                    <div class="hidden md:block md:col-span-4">GENRE_TAG</div>
+                    <div class="col-span-4 md:col-span-2">SYNC_LEVEL</div>
+                    <div class="col-span-2 md:col-span-1 text-right">DL</div>
+                </div>
+                <div id="manga-rows" class="divide-y divide-outline-variant/10"></div>
+                <div class="p-4 bg-surface-container-low/50 text-center">
+                    <button id="load-more-manga" class="text-primary font-label-sm hover:underline tracking-widest">LOAD_MORE_RECORDS_...</button>
+                </div>
+            </div>
+        </div>
+    </section>
+</main>
+
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 bg-surface-container/90 backdrop-blur-xl border-t border-secondary/40 flex justify-around items-center px-2 py-2 rounded-t-xl">
+    <button data-route="tech" class="route-btn flex flex-col items-center text-on-surface-variant px-2 py-1">
+        <span class="material-symbols-outlined">memory</span><span class="font-label-sm text-[10px]">Tech</span>
+    </button>
+    <button data-route="dining" class="route-btn flex flex-col items-center text-on-surface-variant px-2 py-1">
+        <span class="material-symbols-outlined">restaurant</span><span class="font-label-sm text-[10px]">Dining</span>
+    </button>
+    <button data-route="anime" class="route-btn flex flex-col items-center text-on-surface-variant px-2 py-1">
+        <span class="material-symbols-outlined">auto_awesome</span><span class="font-label-sm text-[10px]">Anime</span>
+    </button>
+    <button data-route="manga" class="route-btn flex flex-col items-center text-on-surface-variant px-2 py-1">
+        <span class="material-symbols-outlined">auto_stories</span><span class="font-label-sm text-[10px]">Manga</span>
+    </button>
+    <button data-route="map" class="route-btn flex flex-col items-center text-on-surface-variant px-2 py-1">
+        <span class="material-symbols-outlined">map</span><span class="font-label-sm text-[10px]">Map</span>
+    </button>
+</nav>
+
+<!-- Shared Modal -->
+<div id="modal" class="fixed inset-0 z-[200] bg-surface-container-lowest/85 backdrop-blur-md hidden items-center justify-center p-4">
+    <div class="glass-card w-full max-w-xl rounded-xl border-tertiary/60 p-6 space-y-4">
+        <div class="flex justify-between items-center border-b border-outline-variant/40 pb-3">
+            <span id="modal-title" class="font-label-sm text-tertiary uppercase"></span>
+            <button id="modal-close" class="material-symbols-outlined text-on-surface-variant hover:text-secondary">close</button>
+        </div>
+        <div id="modal-body" class="space-y-3 text-body-md text-on-surface-variant"></div>
+    </div>
+</div>
+
+<script>
+    const state = {
+        route: 'home',
+        syncLevel: 98,
+        cart: [],
+        reservations: [],
+        genreFilter: 'ALL',
+        sortDesc: true,
+        downloaded: new Set(),
+        extraLoaded: false,
+        manga: [
+            { id: 'OTOMO-1982', title: 'Akira', genre: 'Cyberpunk', tag: 'Cyberpunk / Seinen', sync: 99 },
+            { id: 'SHIROW-1989', title: 'Ghost in the Shell', genre: 'Sci-Fi', tag: 'Sci-Fi / Philosophy', sync: 96 },
+            { id: 'ANNO-1994', title: 'Neon Genesis Evangelion', genre: 'Mecha', tag: 'Mecha / Drama', sync: 92 }
+        ]
+    };
+
+    const views = ['home', 'tech', 'dining', 'map', 'anime', 'manga'];
+    const sidebar = document.getElementById('culture-sidebar');
+    const mainShell = document.getElementById('main-shell');
+
+    function setRoute(route) {
+        if (!views.includes(route)) return;
+        state.route = route;
+        views.forEach(v => document.getElementById(`view-${v}`)?.classList.toggle('hidden', v !== route));
+        document.querySelectorAll('.route-btn').forEach(b => b.classList.toggle('tab-active', b.dataset.route === route));
+        const showSide = route === 'manga' || route === 'anime';
+        sidebar.classList.toggle('md:block', showSide);
+        mainShell.classList.toggle('md:ml-64', showSide);
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    document.querySelectorAll('.route-btn').forEach(btn => btn.addEventListener('click', () => setRoute(btn.dataset.route)));
+    document.querySelectorAll('[data-jump="vault"]').forEach(btn => btn.addEventListener('click', () => {
+        setRoute('manga');
+        document.getElementById('vault')?.scrollIntoView({ behavior: 'smooth' });
+    }));
+
+    // Modal
+    const modal = document.getElementById('modal');
+    const openModal = (title, html) => {
+        document.getElementById('modal-title').textContent = title;
+        document.getElementById('modal-body').innerHTML = html;
+        modal.classList.remove('hidden'); modal.classList.add('flex');
+    };
+    const closeModal = () => { modal.classList.add('hidden'); modal.classList.remove('flex'); };
+    document.getElementById('modal-close').addEventListener('click', closeModal);
+    modal.addEventListener('click', (e) => { if (e.target === modal) closeModal(); });
+    document.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeModal(); });
+
+    // Manga Vault
+    const genres = ['ALL', 'Cyberpunk', 'Sci-Fi', 'Mecha'];
+    function renderManga() {
+        const list = state.manga
+            .filter(m => state.genreFilter === 'ALL' || m.genre === state.genreFilter)
+            .sort((a, b) => state.sortDesc ? b.sync - a.sync : a.sync - b.sync);
+        document.getElementById('manga-rows').innerHTML = list.map(m => `
+            <div data-search="${m.title.toLowerCase()} ${m.tag.toLowerCase()}" class="searchable grid grid-cols-12 px-6 py-4 items-center gap-2 hover:bg-primary/5 transition-colors">
+                <div class="col-span-6 md:col-span-5">
+                    <div class="font-headline-md text-white">${m.title}</div>
+                    <div class="text-[10px] font-label-md text-outline">${m.id}</div>
+                </div>
+                <div class="hidden md:block md:col-span-4 font-label-sm text-on-surface-variant">${m.tag}</div>
+                <div class="col-span-4 md:col-span-2 flex items-center gap-2">
+                    <div class="flex-1 h-1.5 bg-surface-container rounded-full overflow-hidden max-w-[80px] hidden sm:block">
+                        <div class="h-full bg-primary" style="width:${m.sync}%"></div>
+                    </div>
+                    <span class="font-label-sm text-primary">${m.sync}%</span>
+                </div>
+                <div class="col-span-2 md:col-span-1 text-right">
+                    <button data-dl="${m.id}" class="dl-btn material-symbols-outlined ${state.downloaded.has(m.id) ? 'text-tertiary' : 'text-outline'}">
+                        ${state.downloaded.has(m.id) ? 'check_circle' : 'download_for_offline'}
+                    </button>
+                </div>
+            </div>
+        `).join('');
+        document.querySelectorAll('.dl-btn').forEach(btn => btn.addEventListener('click', () => {
+            const id = btn.dataset.dl;
+            state.downloaded.has(id) ? state.downloaded.delete(id) : state.downloaded.add(id);
+            renderManga();
+        }));
+    }
+    renderManga();
+
+    document.getElementById('filter-genre-btn').addEventListener('click', (e) => {
+        state.genreFilter = genres[(genres.indexOf(state.genreFilter) + 1) % genres.length];
+        e.target.textContent = `GENRE: ${state.genreFilter}`;
+        renderManga();
+    });
+    document.getElementById('sort-sync-btn').addEventListener('click', (e) => {
+        state.sortDesc = !state.sortDesc;
+        e.target.textContent = `SORT: SYNC% ${state.sortDesc ? '↓' : '↑'}`;
+        renderManga();
+    });
+    document.getElementById('load-more-manga').addEventListener('click', (e) => {
+        if (state.extraLoaded) return;
+        state.extraLoaded = true;
+        state.manga.push(
+            { id: 'KISHIRO-1990', title: 'Battle Angel Alita', genre: 'Cyberpunk', tag: 'Cyberpunk / Action', sync: 94 },
+            { id: 'TSURUTA-1996', title: 'Blame!', genre: 'Sci-Fi', tag: 'Sci-Fi / Megastructure', sync: 91 }
+        );
+        renderManga();
+        e.target.textContent = 'ALL_CORE_RECORDS_LOADED';
+    });
+
+    // Cart
+    const cartCount = document.getElementById('cart-count');
+    function showCart() {
+        if (!state.cart.length) return openModal('CART_EMPTY', '<p>No hardware drops queued yet.</p>');
+        const total = state.cart.reduce((s, x) => s + x.price, 0);
+        openModal('DROP_QUEUE', `
+            <ul class="space-y-2 font-label-sm">${state.cart.map(x => `<li class="flex justify-between"><span>${x.item}</span><span class="text-tertiary">${x.price} ¥C</span></li>`).join('')}</ul>
+            <div class="border-t border-outline-variant/40 pt-3 flex justify-between font-label-sm text-secondary"><span>TOTAL</span><span>${total} ¥C</span></div>
+        `);
+    }
+    document.querySelectorAll('.add-cart').forEach(btn => btn.addEventListener('click', () => {
+        state.cart.push({ item: btn.dataset.item, price: Number(btn.dataset.price) });
+        cartCount.textContent = state.cart.length;
+        cartCount.classList.remove('hidden');
+        openModal('CART_UPDATED', `<p>Added <strong class="text-primary">${btn.dataset.item}</strong> (${btn.dataset.price} ¥C).</p>`);
+    }));
+    document.getElementById('cart-btn').addEventListener('click', showCart);
+    document.getElementById('view-cart-inline').addEventListener('click', showCart);
+
+    // Dining Reservations
+    document.querySelectorAll('.reserve-btn').forEach(btn => btn.addEventListener('click', () => {
+        state.reservations.push(btn.dataset.spot);
+        openModal('RESERVATION_LOGGED', `<p>Counter slot held at <strong class="text-tertiary">${btn.dataset.spot}</strong>.</p>`);
+    }));
+
+    // Map Pins & Layer Filters
+    document.querySelectorAll('.map-pin').forEach(pin => pin.addEventListener('click', () => {
+        openModal(`BEACON // ${pin.dataset.pin.toUpperCase()}`, `
+            <p>Coordinates verified. Telemetry nominal.</p>
+            <button onclick="document.getElementById('modal').classList.add('hidden'); window.setRoute('${pin.dataset.target}')" class="mt-2 bg-tertiary text-on-tertiary px-4 py-2 font-label-sm uppercase rounded">Open ${pin.dataset.target} →</button>
+        `);
+    }));
+    window.setRoute = setRoute;
+
+    document.querySelectorAll('.layer-btn').forEach(btn => btn.addEventListener('click', () => {
+        const layer = btn.dataset.layer;
+        document.querySelectorAll('.map-pin').forEach(pin => {
+            pin.classList.toggle('hidden', layer !== 'all' && pin.dataset.layer !== layer);
+        });
+    }));
+
+    // Sidebar / Header Actions
+    document.getElementById('upgrade-link-btn').addEventListener('click', () => {
+        state.syncLevel = Math.min(100, state.syncLevel + 1);
+        document.getElementById('sync-level').textContent = `Sync Level: ${state.syncLevel}%`;
+        openModal('NEURAL_LINK', `<p>Sync upgraded to <strong class="text-tertiary">${state.syncLevel}%</strong>.</p>`);
+    });
+    document.getElementById('sidebar-stats-btn').addEventListener('click', () => {
+        openModal('SYNC_STATS', `<p class="font-label-sm">Offline manga: ${state.downloaded.size} · Cart: ${state.cart.length} · Dining holds: ${state.reservations.length}</p>`);
+    });
+    document.getElementById('qr-btn').addEventListener('click', () => openModal('PASS_SCANNER', '<p>Optical token ready for ward sync.</p>'));
+    document.getElementById('profile-btn').addEventListener('click', () => {
+        openModal('OPERATOR_PROFILE', `<p class="font-label-sm">Sync: ${state.syncLevel}% · Offline manga: ${state.downloaded.size} · Cart: ${state.cart.length} · Dining: ${state.reservations.length}</p>`);
+    });
+
+    // Global Search
+    const searchInput = document.getElementById('global-search');
+    const banner = document.getElementById('search-banner');
+    function runSearch(q) {
+        const term = q.trim().toLowerCase();
+        const items = [...document.querySelectorAll('.searchable')];
+        if (!term) {
+            items.forEach(el => el.classList.remove('opacity-25', 'ring-2', 'ring-tertiary'));
+            banner.classList.add('hidden');
+            return;
+        }
+        let hits = 0;
+        items.forEach(el => {
+            const ok = ((el.dataset.search || '') + ' ' + el.textContent).toLowerCase().includes(term);
+            el.classList.toggle('opacity-25', !ok);
+            el.classList.toggle('ring-2', ok);
+            el.classList.toggle('ring-tertiary', ok);
+            if (ok) hits++;
+        });
+        document.getElementById('search-summary').textContent = `QUERY "${term.toUpperCase()}" // ${hits} MATCH(ES)`;
+        banner.classList.remove('hidden');
+    }
+    searchInput.addEventListener('input', (e) => runSearch(e.target.value));
+    document.getElementById('clear-search').addEventListener('click', () => { searchInput.value = ''; runSearch(''); });
+
+    // Newsletter
+    document.getElementById('newsletter-form').addEventListener('submit', (e) => {
+        e.preventDefault();
+        const msg = document.getElementById('newsletter-msg');
+        msg.textContent = `PROTOCOL LINKED: ${document.getElementById('newsletter-email').value.toUpperCase()}`;
+        msg.classList.remove('hidden');
+        e.target.reset();
+    });
+
+    // Live JST Clocks
+    const updateClocks = () => {
+        const jst = new Intl.DateTimeFormat('en-GB', { timeZone: 'Asia/Tokyo', hour: '2-digit', minute: '2-digit', hour12: false }).format(new Date());
+        document.getElementById('jst-clock-home').textContent = jst;
+        document.getElementById('jst-clock-map').textContent = `${jst} JST`;
+    };
+    updateClocks();
+    setInterval(updateClocks, 15000);
+</script>
+</body>
+</html>
